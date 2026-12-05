@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0b0d">
+  <title>大冰的小屋直播录制台 · 桌面版</title>
+  <meta name="description" content="在浏览器里录制直播标签页，识别画面中的数据和弹幕，保存带时间戳的记录。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="brand"><div class="brand-icon"><i></i><i></i><i></i></div><div><span class="brand-kicker">LIVE CAPTURE STUDIO</span><strong>大冰的小屋直播录制台</strong></div></div>
+      <div class="header-right"><span class="header-tag">桌面版</span><span class="local-note"><span class="mini-dot"></span> 视频仅在浏览器处理</span></div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><div class="eyebrow"><span class="mini-dot"></span> 抖音 · 快手 · 其他直播网页</div><h1 id="hero-title">让每一场直播，<br><em>都有回放和时间轴。</em></h1><p>录下直播画面与声音，识别画面上的数字和弹幕，并把精彩时刻一起保存。</p><div class="hero-buttons"><button class="button button-gold" id="heroStart">开始录制直播</button><span>无需安装扩展 · 桌面版 Chrome 推荐</span></div></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-record"><span></span> REC <b>00:38:24</b></div><div class="hero-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hero-art-caption">画面 / 声音 / 数据 / 弹幕</div></div>
+    </section>
+
+    <div class="workspace-head"><div><span class="small-label">WORKSPACE</span><h2>录制工作台</h2></div><div class="session-tabs" id="sessionTabs"><span class="no-session">还没有录制任务</span></div></div>
+
+    <div class="main-grid">
+      <section class="panel capture-panel" aria-labelledby="capture-heading">
+        <div class="panel-header"><div><div class="panel-eyebrow">01 / CAPTURE</div><h3 id="capture-heading">直播画面</h3></div><span class="pill" id="capturePill">未开始</span></div>
+        <div class="preview" id="preview">
+          <div class="preview-empty" id="previewEmpty"><div class="preview-symbol">◉</div><strong>选择一个直播标签页开始</strong><p>浏览器会弹出分享窗口。请选择「Chrome 标签页」，<br>并勾选「分享标签页音频」。</p></div>
+          <video id="previewVideo" autoplay muted playsinline></video>
+          <canvas id="regionOverlay" aria-label="拖动框选识别区域"></canvas>
+          <div class="preview-corner" id="previewCorner">LIVE PREVIEW</div>
+        </div>
+        <div class="capture-controls"><div class="time-box"><span class="rec-led" id="recLed"></span><strong id="recordTime">00:00:00</strong><small id="audioState">等待分享画面</small></div><div class="button-group"><button class="button button-outline" id="markButton" disabled>标记时刻</button><button class="button button-gold" id="recordButton">开始录制</button></div></div>
+        <div class="setup-row"><label>平台<select id="platformInput"><option value="抖音">抖音</option><option value="快手">快手</option><option value="其他">其他</option></select></label><label class="room-input">直播间名称<input id="roomInput" type="text" maxlength="60" placeholder="例如：周末直播"></label></div>
+        <div class="inline-note" id="saveStatus" role="status"></div><div class="inline-note" id="captureNotice">保存时每 5 分钟生成一个 WebM 视频文件；请保持此页面打开。</div>
+      </section>
+
+      <section class="panel data-panel" aria-labelledby="data-heading">
+        <div class="panel-header"><div><div class="panel-eyebrow">02 / LIVE DATA</div><h3 id="data-heading">实时数据</h3></div><span class="tiny-status" id="dataStatus">等待录制</span></div>
+        <div class="stats"><div class="stat"><span>在线人数</span><strong id="onlineValue">—</strong><small>ONLINE</small></div><div class="stat"><span>点赞</span><strong id="likesValue">—</strong><small>LIKES</small></div><div class="stat"><span>累计观看</span><strong id="viewsValue">—</strong><small>TOTAL VIEWS</small></div></div>
+        <div class="section-divider"></div>
+        <div class="section-subhead"><div><strong>画面文字识别</strong><p>在预览画面上分别框选数字与弹幕区域</p></div><span id="ocrBadge" class="badge">未启用</span></div>
+        <div class="region-grid"><button class="region-button" data-region="online" disabled><span>01</span> 框选在线人数 <b>未设置</b></button><button class="region-button" data-region="likes" disabled><span>02</span> 框选点赞 <b>未设置</b></button><button class="region-button" data-region="views" disabled><span>03</span> 框选累计观看 <b>未设置</b></button><button class="region-button" data-region="chat" disabled><span>04</span> 框选弹幕 <b>未设置</b></button></div>
+        <div id="cropCheck" hidden><canvas id="cropPreview"></canvas><span id="cropLabel"></span></div>
+        <div class="ocr-actions"><button class="button button-outline" id="ocrButton" disabled>开启自动识别</button><span id="ocrHint">先录制，再框选至少一个区域</span></div>
+        <div class="section-divider"></div>
+        <div class="section-subhead compact"><strong>手动补录数据</strong><small>与自动识别共用时间轴</small></div>
+        <form id="metricForm" class="metric-form"><input id="manualOnline" inputmode="decimal" placeholder="在线人数"><input id="manualLikes" inputmode="decimal" placeholder="点赞"><input id="manualViews" inputmode="decimal" placeholder="累计观看"><button class="button button-muted" type="submit">记录</button></form>
+      </section>
+    </div>
+
+    <div class="lower-grid">
+      <section class="panel feed-panel" aria-labelledby="feed-heading"><div class="panel-header"><div><div class="panel-eyebrow">03 / LIVE COMMENTS</div><h3 id="feed-heading">弹幕时间轴 <span id="chatCount" class="count">0</span></h3></div><span class="tiny-status">带录制时间</span></div><div class="feed-list" id="feedList"><div class="feed-empty">识别到的弹幕会出现在这里，也可以在下方手动补录。</div></div><form id="chatForm" class="chat-form"><input id="chatUser" placeholder="昵称（可选）" maxlength="40"><input id="chatText" placeholder="输入弹幕内容" maxlength="240" required><button class="button button-muted" type="submit">添加弹幕</button></form></section>
+      <section class="panel export-panel" aria-labelledby="export-heading"><div class="panel-header"><div><div class="panel-eyebrow">04 / EXPORT</div><h3 id="export-heading">文件与标记</h3></div><span class="tiny-status">本地保存</span></div><div class="export-list"><div><span class="file-glyph">▶</span><div><strong>直播录像</strong><small>WebM · 每 5 分钟一段</small></div></div><div><span class="file-glyph">▦</span><div><strong>数据与弹幕</strong><small>JSON + CSV · 带时间戳</small></div></div><div><span class="file-glyph">✦</span><div><strong>精彩时刻</strong><small>写入时间轴数据文件</small></div></div></div><div class="export-actions"><button class="button button-outline" id="exportJson" disabled>导出 JSON</button><button class="button button-outline" id="exportCsv" disabled>导出 CSV</button></div><div id="restoreActions" hidden><select id="partSelect" aria-label="选择视频分段"></select><button class="button button-outline" id="restoreVideo">下载已存视频</button><button class="button button-muted" id="forgetSession">清除本机副本</button></div><p class="export-footnote">结束录制会自动下载当段视频及数据。不同直播标签页可分别开始录制。</p></section>
+    </div>
+
+    <footer class="site-footer"><span>大冰的小屋直播录制台 / 桌面版</span><span>在浏览器中处理录制内容 · 仅保存你有权录制的直播</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="hidden-videos" id="hiddenVideos" aria-hidden="true"></div>
+  <script src="vendor/tesseract.min.js" defer></script>
+  <script src="desktop-bridge.js" defer></script>
+  <script src="recognition.js" defer></script>
+  <script src="recording-store.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
