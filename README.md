@@ -1,8 +1,10 @@
 # 大冰的小屋直播录制台
 
+标签 · [#大冰的小屋](https://github.com/guokeying432/dabingdexiaowu-live-recorder/labels?q=%E5%A4%A7%E5%86%B0%E7%9A%84%E5%B0%8F%E5%B1%8B)
+
 录下直播画面和声音，把在线人数、弹幕和手动标记保存在同一条时间轴上。适合在直播结束后回看演出、定位精彩片段。
 
-[打开 WorkBuddy 在线录制台](https://dabing-live-recorder.app.workbuddy.host/?sharecode=2BICOBYLHH) · 建议使用桌面版 Chrome。
+[打开 WorkBuddy 在线录制台](https://dabing-live-recorder.app.workbuddy.host/?sharecode=2BICOBYLHH#%E5%A4%A7%E5%86%B0%E7%9A%84%E5%B0%8F%E5%B1%8B) · 建议使用桌面版 Chrome。
 
 ## 在 Mac 上使用
 
