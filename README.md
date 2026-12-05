@@ -2,9 +2,11 @@
 
 录下直播画面和声音，把在线人数、弹幕和手动标记保存在同一条时间轴上。适合在直播结束后回看演出、定位精彩片段。
 
+[打开 WorkBuddy 在线录制台](https://dabing-live-recorder.app.workbuddy.host/?sharecode=2BICOBYLHH) · 建议使用桌面版 Chrome。
+
 ## 在 Mac 上使用
 
-[下载大冰的小屋直播录制台（Apple 芯片 Mac）](./大冰的小屋直播录制台-macOS-arm64.zip)。解压后打开应用，在桌面版 Chrome 中点击「开始录制」，选择直播标签页并勾选「分享标签页音频」。桌面启动器需要可用的 Python 3。
+[下载大冰的小屋直播录制台（Apple 芯片 Mac）](https://github.com/guokeying432/dabingdexiaowu-live-recorder/raw/refs/heads/main/%E5%A4%A7%E5%86%B0%E7%9A%84%E5%B0%8F%E5%B1%8B%E7%9B%B4%E6%92%AD%E5%BD%95%E5%88%B6%E5%8F%B0-macOS-arm64.zip)。解压后打开应用，在桌面版 Chrome 中点击「开始录制」，选择直播标签页并勾选「分享标签页音频」。桌面启动器需要可用的 Python 3。
 
 1. 输入直播间名称，开启录制。录像每五分钟分段保存。
 2. 在预览画面上框选在线人数或弹幕，检查截取的小图，再开启自动识别。存疑的读数会标记为「待核对」。
